@@ -1,0 +1,197 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *MULTIPLE LINEAR REGRESSION;
+5
+6          *Run library command;
+7          libname s3a3 ".";
+NOTE: Libref S3A3 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_7bedec1717b747a59d3e1ee03edfff86
+8          run;
+9
+10         *Import csDATA.csv into S3A3 library;
+11         /* sample rows standing in for the CSV read by PROC IMPORT */
+12         data s3a3.csData;
+13           input GPA HSM SATM;
+14           datalines;
+45         ;
+46         run;
+
+NOTE: The data set S3A3.CSDATA has 30 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48
+49         *Correlation Plot ( y=GPA, x1=HSM, x2=SATM);
+50         proc corr data=s3a3.csdata plots=matrix(histogram);
+51          Var GPA HSM SATM;
+52         run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.18 seconds
+      
+
+53
+54         *We don't see much of a linear relationship between gpa and the covariates (most likely due to difference in magnitude of the data);
+55         *In reality, we probably should standardize the data but we will ignore it here;
+56
+57         *Multiple linear regression using formulas (similar to question 2 in assignment)
+58         *X,Y and inv_xtx are GIVEN TO YOU in the assignment but we have to create ours for this dataset;
+59         *Follow previous tutorial on PROC IML;
+60
+61         *Use formulas from lecture 8 for question 2;
+62
+63         *Create X matrix;
+64         PROC IML;
+65         USE s3a3.csdata;
+66         read all;
+67
+68         *Combine covariates into a matrix X;
+69         x1x2 = HSM ||SATM;
+70         nx = nrow(x1x2); *Number of rows;
+71         px = ncol(x1x2); *Number of columns;
+72
+73         *Create the column vectors of 1 and combine it was x1x2;
+74         b0 = repeat({1},nx,1); *what you want repeated, nrow, ncol;
+75         x = b0 || x1x2;
+76         print x;
+77
+78         *Create y vector;
+79         y = GPA;
+80         print y;
+81
+82         *Create xtx_inv;
+83         xtx_inv = inv(t(x)*x);
+84         print xtx_inv;
+85
+86         *What is the regression line (find b0, b1, b2)?
+87         *Refer to lecture 8 for formulas;
+88         betas = xtx_inv * t(x) * y;
+89         beta0 = betas[1,1];
+90         beta1 = betas[2,1];
+91         beta2 = betas[3,1];
+92         print betas beta0 beta1 beta2;
+93
+94         *Find a 99% CI for b1.hat;
+95         *Formula on lecture 8 pg 22;
+96
+97         *Find sigmahat_square;
+98         e = y-x*betas;
+99         sigmahat_square = t(e)*e / (nx-px-1);
+100
+101        *cov-var matrix of the betas ;
+102        cv_matrix = sigmahat_square*xtx_inv;
+103        print cv_matrix; *recall variance of betas is on the diagonal;
+104
+105        *standard error of beta1;
+106        sebeta1 = sqrt(cv_matrix[2,2]);
+107        print sebeta1;
+108
+109        *Lower/Upper Bound;
+110        alpha=0.01;
+111        CILB = beta1-abs(Quantile("T",alpha/2,nx-px-1))*sebeta1;
+112        CIUB = beta1+abs(Quantile("T",alpha/2,nx-px-1))*sebeta1;
+113        print CILB CIUB;
+114
+115        *Create to table to view our results;
+116        VariableName=shape({HSM},1,1); *place orderly as in x;
+117        print VariableName beta1 sebeta1 CILB CIUB;
+118
+119        quit;
+
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121        *Now using SAS: EASY WAY;
+122        PROC REG data=s3a3.csdata plots=none;
+123        	 title "Mutiple Linear Regression Model -- Computer Science Data";
+124             model GPA = HSM SATM/CLB alpha=0.01;
+125        run;
+126
+127        *Compare our results from before to the parameter estimates table for beta1!
+128
+129        PREDICTIONS;
+130        *Predict GPA if HSM=9 and SATM=600;
+131
+132        Data s3a3.newScores;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133        Input HSM SATM;
+134        Datalines;
+136        ;
+137
+
+NOTE: The data set S3A3.NEWSCORES has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+138        Data s3a3.NewCS;
+139        Set s3a3.newScores s3a3.csdata (keep=GPA HSM SATM);
+140
+141        PROC REG Data=s3a3.NewCS plots=none noprint;
+
+NOTE: There were 1 observations read from the data set S3A3.NEWSCORES.
+NOTE: There were 30 observations read from the data set S3A3.CSDATA.
+NOTE: The data set S3A3.NEWCS has 31 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+142        Model GPA = HSM SATM/ alpha=0.01;
+143        OUTPUT Out=s3a3.cspred (where=(GPA=.))
+144           Predicted=PredGPA
+145           LCLM=LowerCI
+146           UCLM=UpperCI
+147           LCL=LowerPI
+148           UCL=UpperPI;
+149        run;
+150        quit;
+NOTE: The data set S3A3.CSPRED has 1 observations and 8 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151
+152        proc print data=s3a3.cspred;
+153        run;
+
+NOTE: There were 1 observations read from the data set S3A3.CSPRED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172

@@ -1,0 +1,189 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname s3a3 ".";
+NOTE: Libref S3A3 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_d04d6ee8ddb04e0b844dcca823c9ab17
+5          run;
+6
+7          /* sample rows standing in for the CSV read by PROC IMPORT */
+8          data s3a3.batteries;
+9            input Brand $ Device $ Life;
+10           datalines;
+41         ;
+42         run;
+
+NOTE: The data set S3A3.BATTERIES has 30 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44
+45         *Devices - 3 levels
+46         *Brand - 2 levels
+47         Life - continuous
+48
+49         /Question 1:
+50         Is there an overall difference in lifetime between the battery brands?;
+51
+52         *Exploratory;
+53         PROC SGPLOT data=s3a3.batteries;
+54         vbox life / category=brand;
+55         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.09 seconds
+      
+
+56
+57         *From boxplots, it appears there is an overall difference in lifetime between brand A and B.;
+58
+59
+60         PROC GLM Data=s3a3.batteries plots=none;
+61             Class Brand Device;
+62             Model Life=Brand /solution;
+63         run;
+64
+65         *NOTE: SAS choose B to be the reference category, so Brand=0.
+66
+67         Regression:
+68         lifetime = 8.02 - 1.79*Brand
+69
+70         Intepretation:
+71         When Brand=1,average lifetime for A is 1.79 hours less than B
+72         When Brand=0,average lifetime for B is 8.02
+73
+74         *Need 1 dummy variable only because 2 categories for Brand;
+75         Data s3a3.batteries;
+NOTE: PROC GLM PLOTS=NONE: ODS Graphics output suppressed for this step.
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76         set s3a3.batteries;
+77         	*Brand A is reference category;
+78         if Brand="B" then BrandB=1; else BrandB=0;
+79         run;
+
+NOTE: There were 30 observations read from the data set S3A3.BATTERIES.
+NOTE: The data set S3A3.BATTERIES has 30 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+80
+81         PROC REG data=s3a3.batteries plots=none;
+82         model Life = BrandB;
+83         run;
+84
+85         *Regression:
+86         lifetime = 6.20 + 1.79*BrandB
+87
+88         Interpretation:
+89         When BrandB=1,average lifetime for B is 1.79 hours more than A
+90         When BrandB=0,average lifetime for A is 6.20
+91
+92         *So depending on reference category, interpretation is different but same conclusion.
+93
+94         /Question 2
+95         What happens to the coefficient estimate, standard error, and p-value for Brand B if we take
+96         device into account?;
+97
+98         PROC GLM Data=s3a3.batteries plots=none;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99             Class Brand Device;
+100            Model Life=Brand Device/solution;
+101        run;
+102
+103        Data s3a3.batteries1;
+NOTE: PROC GLM PLOTS=NONE: ODS Graphics output suppressed for this step.
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104            Set s3a3.batteries;
+105        	If Device='Radio' then Radio=1; else Radio=0;
+106        	If Device='DVD' then DVD=1; else DVD=0;
+107        	If Device='Camera' then Camera=1; else Camera=0;
+108        run;
+
+NOTE: There were 30 observations read from the data set S3A3.BATTERIES.
+NOTE: The data set S3A3.BATTERIES1 has 30 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+109
+110
+111        PROC REG Data=s3a3.batteries1 plots=none;
+112           * In this case I will use Radio as the reference category of Device;
+113           Model Life=BrandB DVD Camera;
+114        run;
+115
+116        *With device included, estimate for brand b remained the same, standard of error decreased from 0.800 to 0.467.
+117        *assuming alpha=0.01, before p=0.0351  (not statistically significant) and now p=0.0010 (statistically significant).
+118
+119
+120        /Question 3
+121        Is there any evidence of an interaction between brand and device? What happens to the
+122        main effect of brand if we have an interaction term in the model?;
+123
+124        *PROC REG is not preferred for models with interactions, so use PROC GLM;
+125
+126        PROC GLM Data=s3a3.batteries plots=none;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127            Class Brand Device;
+128            Model Life=Brand Device Brand*Device/solution;
+129        run;
+130
+131        PROC GLM Data=s3a3.batteries plots=none;
+NOTE: PROC GLM PLOTS=NONE: ODS Graphics output suppressed for this step.
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132            Class Brand Device;
+133            Model Life=Brand Device/solution;
+134        run;
+135
+136        *Use F-test in Type III SS Table. Assume alpha = 0.01, from table pvalue=0.7481.
+137        Since p >>> alpha, we conclude no interaction between brand and device.
+138
+139        If interaction added, brand is not statistically significant.
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+NOTE: PROC GLM PLOTS=NONE: ODS Graphics output suppressed for this step.
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T14:58:43.161082Z",
+  "_captured_run_id": "r_7bedec1717b747a59d3e1ee03edfff86",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA statement used (Total process time):",
+    "NOTE: PROCEDURE CORR used (Total process time):",
+    "NOTE: PROCEDURE IML used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

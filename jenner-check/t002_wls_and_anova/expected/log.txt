@@ -1,0 +1,217 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname s3a3 ".";
+NOTE: Libref S3A3 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_74706dd007bd498eaee214d2a6e74504
+5          run;
+6
+7          /* sample rows standing in for the CSV read by PROC IMPORT */
+8          data s3a3.dat;
+9            input x y;
+10           datalines;
+41         ;
+42         run;
+
+NOTE: The data set S3A3.DAT has 30 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44
+45         proc sgplot data = s3a3.dat;
+46          scatter x = x y = y;
+47         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.11 seconds
+      
+
+48
+49         *From the plot, the variation of the residual changes for different
+50         covariate values, thus homoscedasticity assumption is violated. Estimate
+51         the weights and perform WLS.;
+52
+53         proc means data=s3a3.dat n mean std;
+54         var y;
+55         by x;
+56         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         *Only one covarite, use inverse of sample variance at each x-value as the weight;
+59         data s3a3.datwt;
+60         set s3a3.dat;
+61         if x=1 then wt=1/1.922**2;
+62         else if x=2 then wt=1/4.382**2;
+63         else if x=4 then wt=1/1.126**2;
+64         else if x=6 then wt=1/0.673**2;
+65         else wt=1/3.871**2;
+66         run;
+
+NOTE: There were 30 observations read from the data set S3A3.DAT.
+NOTE: The data set S3A3.DATWT has 30 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+67
+68         *Re-fit the model to the data using proc reg;
+69         proc reg data=s3a3.datwt;
+70         model y=x;
+71         weight wt;
+72         output out=fitres
+73         residual=res
+74         predicted=fitted;
+75         run;
+76
+77
+78         *Create weighted residual;
+79         data fitres;
+NOTE: The data set WORK.FITRES has 30 observations and 5 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80         set fitres;
+81         weightedres=res*sqrt(wt);
+82         run;
+
+NOTE: There were 30 observations read from the data set WORK.FITRES.
+NOTE: The data set WORK.FITRES has 30 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+83
+84         *plot sqrt{wt}*residual for diagonosis ;
+85         proc sgplot data=fitres;
+86         scatter x=fitted y=weightedres;
+87         run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+88
+89         *OLS estimation on untransformed model;
+90         proc reg data=s3a3.dat plots(only)=Residualbypredicted;
+91         model y=x;
+92         run;
+93
+94         *Comparing the two plots above, we see great improvements with WLS.
+95
+96         *One way Anova - Second Example;
+97         /* sample rows standing in for the CSV read by PROC IMPORT */
+98         data s3a3.salary;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99           input S E;
+100          datalines;
+125        ;
+126        run;
+
+NOTE: The data set S3A3.SALARY has 24 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127
+128
+129        *Are there any differences in salary for each education level?;
+130        PROC SGPLOT data=s3a3.salary;
+131        vbox S/ category=E;
+132        run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+133
+134        *S = salary E=education (1=high school, 2=bachelors, 3=advanced degree)
+135
+136        *Appears no diffence in salary between a bachelor and advanced degree . Avg salary
+137        the lowest if you've only completed high school.
+138
+139        *Use regression to study this relationship further (i.e quantify the differences). Code dummy variables for E.
+140        E has 3 levels, so use 2 dummy variables E1, E2;
+141        Data s3a3.salary;
+142            set s3a3.salary;
+143           * Construct the dummy variables with 0-1 coding;
+144            if E=1 then E1=1; else E1=0;
+145            if E=2 then E2=1; else E2=0;
+146            if E=3 then E3=1; else E3=0;
+147        run;
+
+NOTE: There were 24 observations read from the data set S3A3.SALARY.
+NOTE: The data set S3A3.SALARY has 24 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148
+149        *Fit regression with dummy variables;
+150        PROC REG Data=s3a3.salary plots=none;
+151            * In this model I will use Category 1 as the reference;
+152            Model S=E2 E3;
+153        run;
+154
+155        *Avg. Salary = 14942 + 3344*E2 + 3351*E3;
+156
+157        *Intepretation:
+158        -Avg salary with a high school degree is $14,942
+159        -Avg salary with a bachelors is $3,344 more compared to a high school degree
+160        -Avg salary with an advanced degree is $3,351 more compared to a high school degree
+161
+162        *This corresponds with out conclusions from before.
+163
+164        *If we use GLM then we do not need to create dummy variables;
+165        PROC GLM Data=s3a3.salary plots=none;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+166            Class E;
+167            Model S=E /solution ;
+168        run;
+169
+170        *Another way using PROC ANOVA;
+171        PROC ANOVA Data=s3a3.salary plots=none;
+NOTE: PROC GLM PLOTS=NONE: ODS Graphics output suppressed for this step.
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+172            Class E;
+173            Model S=E;
+174            Means E;
+175        run;
+176
+177        *Avg. Salary of Bachelor = 14942 + 3344*(1) + 3351*(0) = 18286.3684
+178        *This corresponds to level of E=2 in the ANOVA procedure.
+179
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

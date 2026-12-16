@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_battery_brand_glm",
+  "source_file": "Tutorial10.sas",
+  "source_blob_sha": "b563348200fefabcd60cf254ca8b8b6aa568e57d",
+  "source_commit": "c1752d6104fd337808d4c908b4b1e144b6c23907",
+  "notes": "PROC GLM brand/device effects (CLASS, interaction) and the dummy-coded PROC REG equivalent, on 30 inline rows standing in for batteries.csv; libname path changed to \".\" and PROC IMPORT replaced by inline datalines; analysis steps unchanged"
+}

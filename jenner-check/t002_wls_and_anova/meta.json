@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_wls_and_anova",
+  "source_file": "Tutorial9.sas",
+  "source_blob_sha": "9e6b40cbe9c443e9ef25ee5cfa0cf1d30a7fc981",
+  "source_commit": "c1752d6104fd337808d4c908b4b1e144b6c23907",
+  "notes": "weighted least squares with a WEIGHT statement, then one-way PROC REG/GLM/ANOVA on salary by education; inline rows replace lab9sim.csv and salary.csv; libname path changed to \".\" and PROC IMPORT replaced by inline datalines; analysis steps unchanged"
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_iris_regression",
+  "source_file": "Tutorial2.sas",
+  "source_blob_sha": "26e0e66e01a13ff9c75c666efcb4ffaaa296af24",
+  "source_commit": "c1752d6104fd337808d4c908b4b1e144b6c23907",
+  "notes": "SGPLOT, CORR, REG with OUTPUT OUT=, and QUANTILE/CDF; 30 inline iris-like rows replace IRIS1.csv; libname path changed to \".\" and PROC IMPORT replaced by inline datalines; analysis steps unchanged"
+}

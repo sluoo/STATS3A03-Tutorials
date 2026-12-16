@@ -1,0 +1,167 @@
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     1
+
+                                                 sepal_    petal_
+                                          Obs    length    length    species
+
+                                            1      4.8       1.2     setosa
+                                            2      5.3       1.3     setosa
+                                            3      4.7       1.4     setosa
+                                            4      4.7       1.0     setosa
+                                            5      4.5       1.2     setosa
+                                            6      4.8       1.6     setosa
+                                            7      5.4       1.9     setosa
+                                            8      4.8       1.1     setosa
+                                            9      4.6       1.2     setosa
+                                           10      5.2       1.5     setosa
+                                           11      5.7       3.7     versicol
+                                           12      6.2       4.1     versicol
+                                           13      6.4       4.3     versicol
+                                           14      6.3       3.8     versicol
+                                           15      6.5       4.0     versicol
+                                           16      6.1       3.9     versicol
+                                           17      6.4       3.9     versicol
+                                           18      5.7       3.6     versicol
+                                           19      5.6       3.9     versicol
+                                           20      6.2       3.9     versicol
+                                           21      6.9       6.6     virginic
+                                           22      7.1       6.3     virginic
+                                           23      7.6       6.8     virginic
+                                           24      7.9       6.6     virginic
+                                           25      7.1       6.6     virginic
+                                           26      7.6       6.9     virginic
+                                           27      6.4       6.0     virginic
+                                           28      6.5       6.0     virginic
+                                           29      7.9       6.9     virginic
+                                           30      7.8       6.7     virginic
+
+                                            Scatterplot with regression line    14:58 Wednesday, December 16, 2026     2
+
+                                                   The CORR Procedure
+
+                                            1  With Variables:  petal_length
+                                            1       Variables:  sepal_length
+
+
+                                                   Simple Statistics
+
+                   Variable             N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                   petal_length        30     3.93000     2.17512   117.90000     1.00000     6.90000
+                   sepal_length        30     6.09000     1.07426   182.70000     4.50000     7.90000
+
+
+                                        Pearson Correlation Coefficients, N = 30
+                                              Prob > |r| under H0: Rho=0
+
+                                                             sepal_length
+
+                                               petal_length       0.95449
+                                                                   <.0001
+                                                Simple Linear Regression        14:58 Wednesday, December 16, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: petal_length                                            
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   1  124.99994  124.99994    286.81    <.0001
+                          Error                  28   12.20306    0.43582                    
+                          Corrected Total        29  137.20300                               
+
+                               Root MSE             0.66017    R-Square            0.9111
+                               Dependent Mean       3.93000    Adj R-Sq            0.9079
+                               Coeff Var           16.79820
+
+                                                  Parameter Estimates                      
+
+                                                    Parameter  Standard                    
+                            Variable            DF   Estimate     Error   t Value  Pr > |t|
+                            ------------  --------  ---------  --------  --------  --------
+                            Intercept            1   -7.83966   0.70534    -11.11    <.0001
+                            sepal_length         1    1.93262   0.11412     16.94    <.0001
+
+                                                Simple Linear Regression        14:58 Wednesday, December 16, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: petal_length                                            
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   1  124.99994  124.99994    286.81    <.0001
+                          Error                  28   12.20306    0.43582                    
+                          Corrected Total        29  137.20300                               
+
+                               Root MSE             0.66017    R-Square            0.9111
+                               Dependent Mean       3.93000    Adj R-Sq            0.9079
+                               Coeff Var           16.79820
+
+                                                  Parameter Estimates                      
+
+                                                    Parameter  Standard                    
+                            Variable            DF   Estimate     Error   t Value  Pr > |t|
+                            ------------  --------  ---------  --------  --------  --------
+                            Intercept            1   -7.83966   0.70534    -11.11    <.0001
+                            sepal_length         1    1.93262   0.11412     16.94    <.0001
+
+                                                Simple Linear Regression        14:58 Wednesday, December 16, 2026     5
+
+                                     sepal_    petal_
+                              Obs    length    length    species      fitted    residuals
+
+                                1      4.8       1.2     setosa      1.43692     -0.23692
+                                2      5.3       1.3     setosa      2.40323     -1.10323
+                                3      4.7       1.4     setosa      1.24366      0.15634
+                                4      4.7       1.0     setosa      1.24366     -0.24366
+                                5      4.5       1.2     setosa      0.85713      0.34287
+                                6      4.8       1.6     setosa      1.43692      0.16308
+                                7      5.4       1.9     setosa      2.59649     -0.69649
+                                8      4.8       1.1     setosa      1.43692     -0.33692
+                                9      4.6       1.2     setosa      1.05040      0.14960
+                               10      5.2       1.5     setosa      2.20997     -0.70997
+                               11      5.7       3.7     versicol    3.17628      0.52372
+                               12      6.2       4.1     versicol    4.14259     -0.04259
+                               13      6.4       4.3     versicol    4.52911     -0.22911
+                               14      6.3       3.8     versicol    4.33585     -0.53585
+                               15      6.5       4.0     versicol    4.72237     -0.72237
+                               16      6.1       3.9     versicol    3.94933     -0.04933
+                               17      6.4       3.9     versicol    4.52911     -0.62911
+                               18      5.7       3.6     versicol    3.17628      0.42372
+                               19      5.6       3.9     versicol    2.98302      0.91698
+                               20      6.2       3.9     versicol    4.14259     -0.24259
+                               21      6.9       6.6     virginic    5.49542      1.10458
+                               22      7.1       6.3     virginic    5.88195      0.41805
+                               23      7.6       6.8     virginic    6.84826     -0.04826
+                               24      7.9       6.6     virginic    7.42804     -0.82804
+                               25      7.1       6.6     virginic    5.88195      0.71805
+                               26      7.6       6.9     virginic    6.84826      0.05174
+                               27      6.4       6.0     virginic    4.52911      1.47089
+                               28      6.5       6.0     virginic    4.72237      1.27763
+                               29      7.9       6.9     virginic    7.42804     -0.52804
+                               30      7.8       6.7     virginic    7.23478     -0.53478
+
+                                                Simple Linear Regression        14:58 Wednesday, December 16, 2026     6
+
+                                               Obs          q1         q2
+
+                                                1     -3.14267    6.60789
+
+                                                Simple Linear Regression        14:58 Wednesday, December 16, 2026     7
+
+                                              Obs          p1          p2
+
+                                               1     0.020068    0.049975
+
