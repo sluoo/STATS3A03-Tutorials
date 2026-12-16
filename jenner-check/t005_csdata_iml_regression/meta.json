@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_csdata_iml_regression",
+  "source_file": "Tutorial4.sas",
+  "source_blob_sha": "8a60bcfe951fe9bc00d272b46a5886851dcf7879",
+  "source_commit": "c1752d6104fd337808d4c908b4b1e144b6c23907",
+  "notes": "PROC IML normal-equations regression checked against PROC REG, plus prediction via OUTPUT; 30 inline rows replace csData.csv; libname path changed to \".\" and PROC IMPORT replaced by inline datalines; analysis steps unchanged"
+}

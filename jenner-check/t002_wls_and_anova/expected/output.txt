@@ -1,0 +1,225 @@
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     1
+
+--------------------------------------------------------- x=1 ----------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                                 Analysis Variable : y
+
+                                           N            Mean         Std Dev
+                                           ---------------------------------
+                                           6       3.2000000       1.0079683
+                                           ---------------------------------
+
+
+--------------------------------------------------------- x=2 ----------------------------------------------------------
+
+                                                 Analysis Variable : y
+
+                                           N            Mean         Std Dev
+                                           ---------------------------------
+                                           6       4.0666667       3.6064757
+                                           ---------------------------------
+
+
+--------------------------------------------------------- x=4 ----------------------------------------------------------
+
+                                                 Analysis Variable : y
+
+                                           N            Mean         Std Dev
+                                           ---------------------------------
+                                           6       7.6333333       1.3396517
+                                           ---------------------------------
+
+
+--------------------------------------------------------- x=6 ----------------------------------------------------------
+
+                                                 Analysis Variable : y
+
+                                           N            Mean         Std Dev
+                                           ---------------------------------
+                                           6      10.8666667       0.5853774
+                                           ---------------------------------
+
+
+--------------------------------------------------------- x=8 ----------------------------------------------------------
+
+                                                 Analysis Variable : y
+
+                                           N            Mean         Std Dev
+                                           ---------------------------------
+                                           6      15.4500000       3.6719205
+                                           ---------------------------------
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                 Dependent Variable: y                                                  
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                       Weight: wt
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   1  128.12420  128.12420    170.10    <.0001
+                          Error                  28   21.09054    0.75323                    
+                          Corrected Total        29  149.21473                               
+
+                               Root MSE             0.86789    R-Square            0.8587
+                               Dependent Mean       9.48636    Adj R-Sq            0.8536
+                               Coeff Var            9.14883
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    1.31303   0.65560      2.00    0.0550
+                              x                 1    1.59875   0.12258     13.04    <.0001
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                 Dependent Variable: y                                                  
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   1  605.99449  605.99449    109.73    <.0001
+                          Error                  28  154.63918    5.52283                    
+                          Corrected Total        29  760.63367                               
+
+                               Root MSE             2.35007    R-Square            0.7967
+                               Dependent Mean       8.24333    Adj R-Sq            0.7894
+                               Coeff Var           28.50873
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    0.87327   0.82409      1.06    0.2983
+                              x                 1    1.75478   0.16752     10.47    <.0001
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                 Dependent Variable: S                                                  
+
+                                         Number of Observations Read        24
+                                         Number of Observations Used        24
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2  36143586  18071793      9.96    0.0009
+                           Error                  21  38087250   1813679                    
+                           Corrected Total        23  74230836                              
+
+                               Root MSE          1346.72885    R-Square            0.4869
+                               Dependent Mean   17291.08333    Adj R-Sq            0.4380
+                               Coeff Var            7.78857
+
+                                                  Parameter Estimates                      
+
+                                                   Parameter   Standard                    
+                             Variable         DF    Estimate      Error   t Value  Pr > |t|
+                             ---------  --------  ----------  ---------  --------  --------
+                             Intercept         1       15712  476.14055     33.00    <.0001
+                             E2                1  2992.25000  673.36442      4.44    0.0002
+                             E3                1  1744.62500  673.36442      2.59    0.0171
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     5
+
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              E                3  1 2 3   
+
+                                         Number of Observations Read        24
+                                         Number of Observations Used        24
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     6
+
+                                                   The GLM Procedure
+                                                 Dependent Variable: S                         
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   2  36143585.58  18071792.79      9.96    0.0009
+                        Error                  21  38087250.25   1813678.58                    
+                        Corrected Total        23  74230835.83                                 
+
+                                        R-Square  Coeff Var  Root MSE    S Mean
+                                        --------  ---------  --------  --------
+                                        0.486908   7.788574  1346.729  17291.08
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            E                2  36143585.58  18071792.79      9.96    0.0009
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            E                2  36143585.58  18071792.79      9.96    0.0009
+
+                                                            Standard                    
+                               Parameter       Estimate        Error   t Value  Pr > |t|
+                               ---------  -------------  -----------  --------  --------
+                               Intercept  17456.75000 B  476.1405495     36.66    <.0001
+                               E 1        -1744.62500 B  673.3644228     -2.59    0.0171
+                               E 2         1247.62500 B  673.3644228      1.85    0.0780
+                               E 3            0.00000 B            .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     7
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              E                3  1 2 3   
+
+                                         Number of Observations Read        24
+                                         Number of Observations Used        24
+
+                                                 Dependent Variable: S
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    E                        2   36143585.5833   18071792.7917       9.96     0.0009
+                    Error                   21   38087250.2500    1813678.5833
+                    Corrected Total         23   74230835.8333
+
+                                R-Square: 0.4869  Root MSE: 1346.7288  Mean: 17291.0833
+
+
+                                   Level of                ------------S------------
+                                   E                     N         Mean      Std Dev
+
+                                   1                     8   15712.1250    1090.7248
+                                   2                     8   18704.3750    1492.5336
+                                   3                     8   17456.7500    1422.5676
+
+

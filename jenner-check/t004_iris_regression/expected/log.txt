@@ -1,0 +1,280 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *NOTE: If you are using the desktops at school you need to bring a USB drive or put everything into the K: drive (shared drive
+5          *for the school) and save everything within there. Otherwise nothing will be saved!;
+6
+7          *Create library. You must always run this command first to retrieve your data.
+8          Otherwise it will get stored in a temporary library;
+9          libname s3a3 ".";
+NOTE: Libref S3A3 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_0117d8119f444db99bac71a4510fd23a
+10         run;
+11
+12         *Import data iris1 to s3a3 library;
+13         /* sample rows standing in for the CSV read by PROC IMPORT */
+14         data s3a3.iris;
+15           input sepal_length petal_length species $;
+16           datalines;
+47         ;
+48         run;
+
+NOTE: The data set S3A3.IRIS has 30 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50
+51         *View table in results tab also better format;
+52         PROC PRINT data=s3a3.iris;
+53         run;
+
+NOTE: There were 30 observations read from the data set S3A3.IRIS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55
+56         *Plotting the data with PROC SGPLOT;
+57         PROC SGPLOT data=s3a3.iris;
+58         scatter x=sepal_length y=petal_length / group=species; *color the different type of flowers;
+59         title "Iris Data Plot"; *give it a name;
+60         label petal_length = "Petal Length";
+61         label sepal_length = "Sepal Length";
+62         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.12 seconds
+      
+
+63
+64         *Add regression line, confidence and prediction limits;
+65         PROC SGPLOT data=s3a3.iris;
+66         title "Scatterplot with regression line";
+67         reg y=petal_length x=sepal_length / CLI CLM alpha=0.05;
+68         run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+69         quit;
+70
+71         *PROC Corr: finding correlation coefficents, i.e. determine
+72         if there is a linear relationship between y and x,
+73         H0: B1=0 vs Ha: B1 not equal to 0;
+74
+75         PROC CORR data=s3a3.iris;
+76         VAR sepal_length;
+77         WITH petal_length;
+78         RUN;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79         QUIT;
+80
+81         *Here the p-value is less than 0.05, there is evidence against
+82         H0 and we conclude that a linear relationship exist between
+83         petal length and sepal length;
+84
+85         *Assume assumptions hold! MODEL: petal_length = b0 + b1*sepal_length;
+86
+87         PROC REG data=s3a3.iris PLOTS=none;
+88         MODEL petal_length = sepal_length; * always the dependent = independent i.e. y = x1 x2...;
+89         TITLE "Simple Linear Regression";
+90         run;
+91
+92         *The Simple Linear Regression Model: petal_length = -7.09 + 1.85*sepal_length;
+93
+94         *Use model to obtain the fitted values and residuals for each
+95         point. Put it in a seperate dataset;
+96         PROC REG data=s3a3.iris plots=none;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97         model petal_length = sepal_length;
+98         output out=s3a3.iris_predicted
+99         predicted= fitted
+100        residual=residuals; *res = observed-fitted;
+101        run;
+102
+103        *Print the dataset;
+104        proc print data=s3a3.iris_predicted;
+NOTE: The data set S3A3.IRIS_PREDICTED has 30 observations and 5 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105        run;
+
+NOTE: There were 30 observations read from the data set S3A3.IRIS_PREDICTED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107        *Quantiles;
+108        data s3a3.quantile;
+109        q1 = quantile("T",0.01,6); *t-dist;
+110        q2 = quantile("F",0.95,1,5); *f-dist;
+111        run;
+
+NOTE: The data set S3A3.QUANTILE has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113        proc print data=s3a3.quantile;
+114        run;
+
+NOTE: There were 1 observations read from the data set S3A3.QUANTILE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115
+116        *P-Value for T distribution;
+117        data s3a3.pvalue;
+118        p1=(1-CDF("T",3.14,6))*2;  *symmetric for T-dist;
+119        p2= 1-CDF("F",6.61,1,5); *F-distr;
+120        run;
+
+NOTE: The data set S3A3.PVALUE has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        proc print data=s3a3.pvalue;
+123        run;
+
+NOTE: There were 1 observations read from the data set S3A3.PVALUE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124
+125        *To save code, press the floppy disk and save in myfolders.
+126        *To save results, code to result tab and click on the second icon to download as pdf.
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229

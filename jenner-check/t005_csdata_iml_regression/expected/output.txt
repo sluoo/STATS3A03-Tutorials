@@ -1,0 +1,159 @@
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     1
+
+                                                   The CORR Procedure
+
+                                         3  Variables:  GPA      HSM      SATM
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     GPA             30     2.87367     0.37752    86.21000     2.14000     3.66000
+                     HSM             30     6.93333     1.55216   208.00000     5.00000    10.00000
+                     SATM            30   608.66667    75.18131       18260   453.00000   731.00000
+
+
+                                        Pearson Correlation Coefficients, N = 30
+                                              Prob > |r| under H0: Rho=0
+
+                                                    GPA           HSM          SATM
+
+                                     GPA        1.00000       0.71366       0.19097
+                                                               <.0001        0.3121
+
+                                     HSM        0.71366       1.00000      -0.29983
+                                                 <.0001                      0.1075
+
+                                     SATM       0.19097      -0.29983       1.00000
+                                                 0.3121        0.1075
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     2
+
+                   x
+         1         6       679
+         1        10       453
+         1         9       629
+         1         7       624
+         1         6       580
+         1        10       554
+         1         7       659
+         1         6       609
+         1         5       703
+         1         5       658
+         1         8       731
+         1         9       496
+         1         8       588
+         1         7       607
+         1         5       609
+         1         7       662
+         1         7       550
+         1         8       554
+         1         8       530
+         1         5       657
+         1         7       685
+         1         6       457
+         1         6       653
+         1         9       639
+         1         6       524
+         1         6       716
+         1         5       505
+         1         6       604
+         1         5       697
+         1         9       648
+
+       y
+      3.02
+      2.89
+      3.15
+      2.72
+      2.37
+      3.66
+      3.22
+      2.46
+      2.84
+       2.4
+      3.13
+      3.23
+      3.04
+      2.91
+      2.81
+      3.02
+      2.77
+       3.4
+      2.94
+      2.78
+      3.35
+      2.14
+      2.56
+      3.59
+      2.51
+      2.75
+      2.32
+      2.49
+      2.65
+      3.09
+
+            xtx_inv
+ 4.0944405 -0.168294 -0.004755
+ -0.168294 0.0157268 0.0000974
+ -0.004755 0.0000974 6.7034E-6
+
+   betas      beta0      beta1      beta2
+ 0.0852676  0.0852676  0.2060268  0.0022343
+ 0.2060268
+ 0.0022343
+
+           cv_matrix
+  0.194613 -0.007999 -0.000226
+ -0.007999 0.0007475 4.6273E-6
+ -0.000226 4.6273E-6 3.1862E-7
+
+  sebeta1
+ 0.0273407
+
+   CILB       CIUB
+ 0.1302745  0.2817791
+
+VariableName    beta1     sebeta1     CILB       CIUB
+     HSM      0.2060268  0.0273407  0.1302745  0.2817791
+
+                                Mutiple Linear Regression Model -- Computer Science Data                               3
+                                                                                14:58 Wednesday, December 16, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: GPA                                                 
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2   2.84976   1.42488     29.98    <.0001
+                           Error                  27   1.28334   0.04753                    
+                           Corrected Total        29   4.13310                              
+
+                               Root MSE             0.21802    R-Square            0.6895
+                               Dependent Mean       2.87367    Adj R-Sq            0.6665
+                               Coeff Var            7.58669
+
+                                                  Parameter Estimates                                 
+
+                                                                                 99% Confidence Limits
+                                      Parameter    Standard                                           
+                 Variable         DF   Estimate       Error   t Value  Pr > |t|        Lower     Upper
+                 ---------  --------  ---------  ----------  --------  --------  -----------  --------
+                 Intercept         1    0.08527     0.44115      0.19    0.8482     -1.13702   1.30755
+                 HSM               1    0.20603     0.02734      7.54    <.0001      0.13027   0.28178
+                 SATM              1    0.00223  0.00056446      3.96    0.0005   0.00067036   0.00380
+
+                                Mutiple Linear Regression Model -- Computer Science Data                               4
+                                                                                14:58 Wednesday, December 16, 2026
+
+                    Obs    HSM    SATM    GPA    PredGPA    LowerPI    UpperPI    LowerCI    UpperCI
+
+                     1      9      600     .     3.28009    2.64727    3.91291    3.09146    3.46873
+

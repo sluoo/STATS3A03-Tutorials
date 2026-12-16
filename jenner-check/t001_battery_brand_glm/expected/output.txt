@@ -1,0 +1,273 @@
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     1
+
+                                                   The GLM Procedure
+                                                Class Level Information       
+
+                                          Class       Levels  Values          
+                                          --------  --------  ----------------
+                                          Brand            2  A B             
+                                          Device           3  Camera DVD Radio
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     2
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Life                        
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  26.69633333  26.69633333     12.82    0.0013
+                        Error                  28  58.28533333   2.08161905                    
+                        Corrected Total        29  84.98166667                                 
+
+                                        R-Square  Coeff Var  Root MSE  Life Mean
+                                        --------  ---------  --------  ---------
+                                        0.314142   20.56221  1.442782   7.016667
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Brand            1  26.69633333  26.69633333     12.82    0.0013
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Brand            1  26.69633333  26.69633333     12.82    0.0013
+
+                                                            Standard                    
+                               Parameter        Estimate       Error   t Value  Pr > |t|
+                               ---------  --------------  ----------  --------  --------
+                               Intercept   7.960000000 B  0.37252463     21.37    <.0001
+                               Brand A    -1.886666667 B  0.52682939     -3.58    0.0013
+                               Brand B     0.000000000 B           .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: Life                                                
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  26.69633  26.69633     12.82    0.0013
+                           Error                  28  58.28533   2.08162                    
+                           Corrected Total        29  84.98167                              
+
+                               Root MSE             1.44278    R-Square            0.3141
+                               Dependent Mean       7.01667    Adj R-Sq            0.2896
+                               Coeff Var           20.56221
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    6.07333   0.37252     16.30    <.0001
+                              BrandB            1    1.88667   0.52683      3.58    0.0013
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     4
+
+                                                   The GLM Procedure
+                                                Class Level Information       
+
+                                          Class       Levels  Values          
+                                          --------  --------  ----------------
+                                          Brand            2  A B             
+                                          Device           3  Camera DVD Radio
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     5
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Life                        
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   3  75.09700000  25.03233333     65.84    <.0001
+                        Error                  26   9.88466667   0.38017949                    
+                        Corrected Total        29  84.98166667                                 
+
+                                        R-Square  Coeff Var  Root MSE  Life Mean
+                                        --------  ---------  --------  ---------
+                                        0.883685   8.787463  0.616587   7.016667
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Brand            1  26.69633333  26.69633333     70.22    <.0001
+                            Device           2  48.40066667  24.20033333     63.66    <.0001
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Brand            1  26.69633333  26.69633333     70.22    <.0001
+                            Device           2  48.40066667  24.20033333     63.66    <.0001
+
+                                                              Standard                    
+                             Parameter            Estimate       Error   t Value  Pr > |t|
+                             -------------  --------------  ----------  --------  --------
+                             Intercept       7.463333333 B  0.22514573     33.15    <.0001
+                             Brand A        -1.886666667 B  0.22514573     -8.38    <.0001
+                             Brand B         0.000000000 B           .         .         .
+                             Device Camera  -0.750000000 B  0.27574607     -2.72    0.0115
+                             Device DVD      2.240000000 B  0.27574607      8.12    <.0001
+                             Device Radio    0.000000000 B           .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     6
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: Life                                                
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   3  75.09700  25.03233     65.84    <.0001
+                           Error                  26   9.88467   0.38018                    
+                           Corrected Total        29  84.98167                              
+
+                               Root MSE             0.61659    R-Square            0.8837
+                               Dependent Mean       7.01667    Adj R-Sq            0.8703
+                               Coeff Var            8.78746
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    5.57667   0.22515     24.77    <.0001
+                              BrandB            1    1.88667   0.22515      8.38    <.0001
+                              DVD               1    2.24000   0.27575      8.12    <.0001
+                              Camera            1   -0.75000   0.27575     -2.72    0.0115
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     7
+
+                                                   The GLM Procedure
+                                                Class Level Information       
+
+                                          Class       Levels  Values          
+                                          --------  --------  ----------------
+                                          Brand            2  A B             
+                                          Device           3  Camera DVD Radio
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     8
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Life                        
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   5  75.80166667  15.16033333     39.63    <.0001
+                        Error                  24   9.18000000   0.38250000                    
+                        Corrected Total        29  84.98166667                                 
+
+                                        R-Square  Coeff Var  Root MSE  Life Mean
+                                        --------  ---------  --------  ---------
+                                        0.891977   8.814240  0.618466   7.016667
+
+                          Source              DF    Type I SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          Brand                1  26.69633333  26.69633333     69.79    <.0001
+                          Device               2  48.40066667  24.20033333     63.27    <.0001
+                          Brand*Device         2   0.70466667   0.35233333      0.92    0.4117
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          Brand                1  26.69633333  26.69633333     69.79    <.0001
+                          Device               2  48.40066667  24.20033333     63.27    <.0001
+                          Brand*Device         2   0.70466667   0.35233333      0.92    0.4117
+
+                                                                  Standard                    
+                         Parameter                    Estimate       Error   t Value  Pr > |t|
+                         ---------------------  --------------  ----------  --------  --------
+                         Intercept               7.360000000 B  0.27658633     26.61    <.0001
+                         Brand A                -1.680000000 B  0.39115214     -4.30    0.0002
+                         Brand B                 0.000000000 B           .         .         .
+                         Device Camera          -0.760000000 B  0.39115214     -1.94    0.0638
+                         Device DVD              2.560000000 B  0.39115214      6.54    <.0001
+                         Device Radio            0.000000000 B           .         .         .
+                         Brand*Device A Camera   0.020000000 B  0.55317267      0.04    0.9715
+                         Brand*Device A DVD     -0.640000000 B  0.55317267     -1.16    0.2587
+                         Brand*Device A Radio    0.000000000 B           .         .         .
+                         Brand*Device B Camera   0.000000000 B           .         .         .
+                         Brand*Device B DVD      0.000000000 B           .         .         .
+                         Brand*Device B Radio    0.000000000 B           .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026     9
+
+                                                   The GLM Procedure
+                                                Class Level Information       
+
+                                          Class       Levels  Values          
+                                          --------  --------  ----------------
+                                          Brand            2  A B             
+                                          Device           3  Camera DVD Radio
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        30
+
+                                                   The Jenner System            14:58 Wednesday, December 16, 2026    10
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Life                        
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   3  75.09700000  25.03233333     65.84    <.0001
+                        Error                  26   9.88466667   0.38017949                    
+                        Corrected Total        29  84.98166667                                 
+
+                                        R-Square  Coeff Var  Root MSE  Life Mean
+                                        --------  ---------  --------  ---------
+                                        0.883685   8.787463  0.616587   7.016667
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Brand            1  26.69633333  26.69633333     70.22    <.0001
+                            Device           2  48.40066667  24.20033333     63.66    <.0001
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Brand            1  26.69633333  26.69633333     70.22    <.0001
+                            Device           2  48.40066667  24.20033333     63.66    <.0001
+
+                                                              Standard                    
+                             Parameter            Estimate       Error   t Value  Pr > |t|
+                             -------------  --------------  ----------  --------  --------
+                             Intercept       7.463333333 B  0.22514573     33.15    <.0001
+                             Brand A        -1.886666667 B  0.22514573     -8.38    <.0001
+                             Brand B         0.000000000 B           .         .         .
+                             Device Camera  -0.750000000 B  0.27574607     -2.72    0.0115
+                             Device DVD      2.240000000 B  0.27574607      8.12    <.0001
+                             Device Radio    0.000000000 B           .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
